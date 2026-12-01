@@ -1,12 +1,30 @@
 <!DOCTYPE html>
-<html>
+<%# Marca Seautomatiza en los correos. La atribución de DocuSeal se mantiene en las pantallas (LICENSE_ADDITIONAL_TERMS habla de interfaces interactivas), no en los correos. %>
+<html lang="es">
   <head>
     <title></title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <style></style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      p { margin: 0 0 16px; }
+      a { color: #1E88E5; }
+    </style>
   </head>
-  <body dir="<%= TextUtils.rtl?(yield) ? 'rtl' : 'auto' %>">
-    <%= yield %>
-    <%= render partial: 'shared/mailer_attribution' %>
+  <body dir="<%= TextUtils.rtl?(yield) ? 'rtl' : 'auto' %>" style="margin:0;padding:0;background-color:#F5F7FA;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5F7FA;border-collapse:collapse;">
+      <tr><td align="center" style="padding:32px 12px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;border-collapse:collapse;">
+          <tr><td style="padding:0 8px 20px;">
+            <a href="https://seautomatiza.com"><img src="https://www.seautomatiza.com/images/logotiporeal-transparente.png" width="150" alt="Seautomatiza" style="display:block;width:150px;height:auto;border:0;"></a>
+          </td></tr>
+          <tr><td style="background-color:#FFFFFF;border-radius:18px;padding:36px 40px 20px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:#263238;">
+            <%= yield %>
+          </td></tr>
+          <tr><td style="padding:20px 8px 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#546E7A;">
+            Seautomatiza, S.L. · <a href="https://seautomatiza.com" style="color:#546E7A;">seautomatiza.com</a> · contacto@seautomatiza.com
+          </td></tr>
+        </table>
+      </td></tr>
+    </table>
   </body>
 </html>
