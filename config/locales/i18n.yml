@@ -1294,11 +1294,11 @@ es: &es
   submitter_invitation_email_sign_body: |
     Hola,
 
-    Has sido invitado/a a firmar el "{template.name}".
+    Te invitamos a revisar y firmar: «{template.name}». Puedes hacerlo desde el ordenador o desde el móvil.
 
-    [Revisar y Firmar]({submitter.link})
+    [Revisar y firmar]({submitter.link})
 
-    Por favor, contáctanos respondiendo a este correo si tienes alguna pregunta.
+    Si tienes cualquier duda, responde a este correo.
 
     Gracias,
     {account.name}

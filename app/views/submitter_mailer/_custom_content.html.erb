@@ -1,1 +1,2 @@
-<%= MarkdownToHtml.call(ReplaceEmailVariables.call(local_assigns[:content], submitter: local_assigns[:submitter], sig: local_assigns[:sig])) %>
+<%# Seautomatiza: un párrafo que solo lleva un enlace es la llamada a la acción y se pinta como botón. El HTML ya viene saneado por MarkdownToHtml. %>
+<%= MarkdownToHtml.call(ReplaceEmailVariables.call(local_assigns[:content], submitter: local_assigns[:submitter], sig: local_assigns[:sig])).to_str.gsub(%r{<p><a href="([^"]*)">([^<]*)</a></p>}, '<p style="margin:24px 0;"><a href="\\1" style="display:inline-block;background-color:#1E88E5;color:#FFFFFF;font-weight:600;text-decoration:none;padding:12px 28px;border-radius:10px;">\\2</a></p>').html_safe %>
